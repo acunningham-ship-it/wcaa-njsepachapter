@@ -1261,6 +1261,7 @@ async function loadList(flash = null) {
   list.append(addOneCard());
   list.append(importCard());
   list.append(listTable(people, data.truncated));
+  if (count) list.append(clearListCard(count));
 }
 
 /* The email list's one-time database setup (migration 0006). Shown only when the list table is
@@ -1447,6 +1448,82 @@ function listTable(people, truncated) {
   table.append(tb);
   card.append(el('div', { className: 'ev-table-wrap' }, table));
   if (truncated) card.append(el('p', { className: 'hint', textContent: 'Only the first 2,000 are shown here. Download the spreadsheet for the whole list.' }));
+  return card;
+}
+
+/* Emptying the list. This is the one action here that cannot be undone, so it is deliberately hard
+   to reach and hard to do by accident: it sits at the very bottom, the panel makes the officer TYPE
+   the word DELETE, and the endpoint refuses a request that does not carry the same word. A stray
+   click on a phone, a stale tab or a retried fetch therefore cannot empty the chapter's address
+   book.
+
+   It removes LIST ROWS ONLY. Event sign-ups (`rsvps`) are untouched — those are who is coming on a
+   particular Thursday, and tidying the mailing list must not cancel anyone's seat. That also means
+   the catch-up card will offer to add those people back on the next load; the officer can ignore
+   it, and the message after deleting says so rather than leaving her wondering. */
+function clearListCard(count) {
+  const who = `${count} ${count === 1 ? 'person' : 'people'}`;
+  const card = el('section', { className: 'ev-card ev-card--danger' }, [
+    el('h2', { className: 'ev-name', textContent: 'Delete everyone on the list' }),
+    el('p', { className: 'hint', textContent: `This removes all ${who} from the chapter email list. It cannot be undone, and there will be nobody to send an announcement to until someone is added again.` }),
+    el('p', { className: 'hint', textContent: 'Event sign-ups are not deleted. Those are the people registered for a particular event, and they can be added back here afterwards.' }),
+  ]);
+
+  const typed = el('input', { className: 'input', type: 'text', autocomplete: 'off', spellcheck: false, placeholder: 'DELETE' });  const go = el('button', { className: 'btn btn--danger', type: 'button', textContent: `Permanently delete ${who}`, disabled: true });
+  const cancel = el('button', { className: 'btn btn--quiet', type: 'button', textContent: 'Cancel' });
+  const said = el('p', { className: 'status', role: 'status' });
+  const open = el('button', { className: 'btn btn--danger', type: 'button', textContent: `Delete all ${who}` });
+
+  const confirm = el('div', { className: 'ev-confirm', hidden: true }, [
+    el('label', { className: 'field' }, [
+      el('span', { className: 'field-label', textContent: `Type DELETE to confirm you want to remove all ${who}:` }),
+      typed,
+    ]),
+    el('div', { className: 'ev-actions' }, [go, cancel]),
+    said,
+  ]);
+
+  typed.addEventListener('input', () => {
+    go.disabled = typed.value.trim().toUpperCase() !== 'DELETE';
+  });
+  open.addEventListener('click', () => {
+    open.hidden = true;
+    confirm.hidden = false;
+    typed.focus();
+  });
+  cancel.addEventListener('click', () => {
+    typed.value = '';
+    go.disabled = true;
+    said.textContent = '';
+    confirm.hidden = true;
+    open.hidden = false;
+  });
+
+  go.addEventListener('click', async () => {
+    go.disabled = true;
+    said.className = 'status';
+    said.textContent = 'Deleting…';
+    const res = await fetch('../api/mailing-list/clear', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ confirm: 'DELETE' }),
+    }).catch(() => null);
+    const out = res ? await res.json().catch(() => ({})) : {};
+    if (!res || !out.ok) {
+      go.disabled = false;
+      said.className = 'status status--bad';
+      said.textContent = out.error || 'That didn’t work. Please check your connection and try again.';
+      return;
+    }
+    const n = Number(out.removed || 0);
+    loadList({
+      text: n
+        ? `All ${n} ${n === 1 ? 'person was' : 'people were'} taken off the chapter email list. Event sign-ups were not touched.`
+        : 'The chapter email list was already empty.',
+      kind: 'good',
+    });
+  });
+
+  card.append(el('div', { className: 'ev-actions' }, [open]), confirm);
   return card;
 }
 

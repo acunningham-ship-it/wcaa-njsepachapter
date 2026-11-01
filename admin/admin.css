@@ -178,6 +178,8 @@ textarea.input { resize: vertical; }
 .ev-badge--open { background: var(--green-100); color: #1f5c39; }
 .ev-badge--closed { background: var(--neutral-200); color: var(--neutral-800); }
 .ev-badge--stale { background: var(--red-100); color: var(--red-600); }
+.ev-card--danger { border-color: var(--red-600); }
+.ev-confirm { margin-top: var(--space-4); }
 .ev-seats { color: var(--neutral-700); }
 .ev-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--space-4); }
 .ev-rsvps { margin-top: var(--space-5); }

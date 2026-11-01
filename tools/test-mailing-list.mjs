@@ -26,6 +26,7 @@ import { onRequest as importCsv } from '../functions/api/mailing-list/import.js'
 import { onRequest as remove } from '../functions/api/mailing-list/delete.js';
 import { onRequest as sendAll } from '../functions/api/mailing-list/send.js';
 import { onRequest as backfillList } from '../functions/api/mailing-list/backfill.js';
+import { onRequest as clearList } from '../functions/api/mailing-list/clear.js';
 import { onRequest as rsvp } from '../functions/api/rsvp.js';
 import { parseCsv, peopleFromCsv } from '../functions/api/_mailing.js';
 
@@ -102,6 +103,7 @@ const importFile = (env, csv, opts = {}) => call(importCsv, 'POST', { env, body:
 const del = (env, body, opts = {}) => call(remove, 'POST', { env, body, path: '/api/mailing-list/delete', ...opts });
 const blast = (env, body, opts = {}) => call(sendAll, 'POST', { env, body, path: '/api/mailing-list/send', ...opts });
 const backfill = (env, opts = {}) => call(backfillList, 'POST', { env, path: '/api/mailing-list/backfill', ...opts });
+const empty = (env, body, opts = {}) => call(clearList, 'POST', { env, body, path: '/api/mailing-list/clear', ...opts });
 
 const GOOD = { subject: 'Chapter news for November', message: 'Hi all,\nMeeting is on the 12th.' };
 const seedList = (DB, people) => {
@@ -382,6 +384,53 @@ const seedList = (DB, people) => {
   ok('removing the same person again → 404 (two officers are told, not both thanked)', r.status === 404, r.json);
   r = await get(env);
   ok('  ...and they are gone from the panel’s list too', r.json.subscribers.every((s) => s.email !== 'denise@x.org'), r.json.subscribers);
+}
+
+/* ================= emptying the list =================
+   The one irreversible action on this screen. Two guards stand in front of it: a session, and the
+   word DELETE in the body, so a stale tab or a stray fetch cannot wipe the address book. What it
+   must NOT do is as important as what it does: event sign-ups and the record of announcements
+   already sent both survive. */
+{
+  const DB = makeDB();
+  const env = envOf(DB);
+  seedList(DB, [['Denise', 'denise@x.org'], ['Helene', 'helene@x.org'], ['', 'nobody@x.org']]);
+  DB.raw.prepare("INSERT INTO list_sends (subject, recipients, delivered, status, created_at) VALUES ('Chapter news', 3, 3, 'sent', '2026-10-01T00:00:00Z')").run();
+  DB.raw.prepare("INSERT INTO events (id,title) VALUES ('brunch','Brunch')").run();
+  DB.raw.prepare("INSERT INTO rsvps (event_id,name,email,email_key) VALUES ('brunch','Denise','denise@x.org','denise@x.org')").run();
+
+  let r = await empty(env, { confirm: 'DELETE' }, { auth: false });
+  ok('emptying the list with no session → 401, and nothing deleted', r.status === 401 && rows(DB).length === 3, r.json);
+
+  r = await empty(env, {});
+  ok('emptying with no confirmation → 400, and nothing deleted', r.status === 400 && rows(DB).length === 3, r.json);
+  r = await empty(env, { confirm: 'yes' });
+  ok('  ...and any other word is refused too', r.status === 400 && rows(DB).length === 3, r.json);
+
+  r = await empty(env, { confirm: 'delete' });
+  ok('the word DELETE empties the list (any case, so a phone’s autocapitalising does not block it)',
+     r.status === 200 && r.json.ok === true && r.json.removed === 3 && rows(DB).length === 0, r.json);
+  ok('  ...event sign-ups are untouched — tidying the mailing list must not cancel a seat',
+     DB.raw.prepare('SELECT COUNT(*) n FROM rsvps').get().n === 1);
+  ok('  ...and the record of announcements already sent is kept',
+     DB.raw.prepare('SELECT COUNT(*) n FROM list_sends').get().n === 1);
+
+  let g = await get(env);
+  ok('after emptying, the panel reads an empty list', g.json.ok === true && g.json.count === 0 && g.json.subscribers.length === 0, g.json);
+  ok('  ...and still offers the event sign-ups back, because those people were not deleted',
+     g.json.pending === 1, g.json);
+
+  r = await empty(env, { confirm: 'DELETE' });
+  ok('pressing it again → 0 removed, still ok (two officers, one empty list)',
+     r.status === 200 && r.json.removed === 0, r.json);
+
+  r = await call(clearList, 'GET', { env, path: '/api/mailing-list/clear' });
+  ok('GET on clear → 405', r.status === 405, r.json);
+
+  const OLD = makeDB(ALL.slice(0, 5));
+  r = await empty(envOf(OLD), { confirm: 'DELETE' });
+  ok('before migration 0006: caught clearly, with the panel’s setup flag',
+     r.status === 409 && r.json.needsSchema === true, r.json);
 }
 
 /* ================= signing up for an event adds you to the list ================= */

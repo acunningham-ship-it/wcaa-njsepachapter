@@ -93,6 +93,7 @@ the endpoint is right.
 | `POST /api/mailing-list` | officer | add one person, by name and email |
 | `POST /api/mailing-list/import` | officer | add everyone in a `.csv` (deduplicated) |
 | `POST /api/mailing-list/backfill` | officer | catch up: add everyone already in `rsvps` (deduplicated) |
+| `POST /api/mailing-list/clear` | officer | empty the list (`{ "confirm": "DELETE" }`) |
 | `POST /api/mailing-list/delete` | officer | take one person off the list |
 | `POST /api/logout` | anyone | sign out: clears the cookie and kills that session token on the server |
 | `GET/POST /api/migrate` | officer | check / apply the database schema |
@@ -152,6 +153,14 @@ It is one upsert over a deduplicated view of `rsvps` — most recent name per ad
 row that actually has one — so pressing it twice adds nobody, never creates a second row for someone
 who signed up for several events, keeps a hand-typed name, and fills a blank one. It reports how many
 were added as the change in the list's size, so a re-run says "0 added" rather than counting rows.
+
+**Emptying the list** is the one irreversible action on the tab, for starting over after a bad import.
+**Delete everyone on the list** sits at the bottom and asks the officer to type `DELETE`; the endpoint
+requires the same word in the body as well as a session, so a stray click, a stale tab or a retried
+request cannot wipe the address book. It removes `mailing_list` rows only: event sign-ups stay (so
+nobody's seat is cancelled) and `list_sends`, the record of announcements already sent, is kept
+because deleting the addresses does not un-send them. The catch-up card will therefore offer those
+registrants back on the next load; the panel says so in the confirmation and after the delete.
 
 **Importing a spreadsheet** needs no column mapping. For each row the endpoint takes the cell that
 *is* an email address as the address and the remaining cells as the name, so `Name,Email`,

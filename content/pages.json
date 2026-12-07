@@ -346,13 +346,13 @@
                   "description": ""
                 },
                 {
-                  "month": "Jan",
-                  "day": "15",
+                  "month": "",
+                  "day": "",
                   "badge": "In Person",
-                  "title": "Experience Trivantage: Presentation, Tour & Lunch",
-                  "time": "10:30 AM",
-                  "location": "Trivantage, Somerset, NJ",
-                  "description": "High-quality fabrics, threads, tools, and workroom supplies with Lisa Campbell, Market Manager – Workrooms."
+                  "title": "",
+                  "time": "",
+                  "location": "",
+                  "description": ""
                 }
               ]
             },

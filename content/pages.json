@@ -290,13 +290,13 @@
               "gap": "var(--space-5)",
               "items": [
                 {
-                  "month": "NOVEMBER ",
+                  "month": "January",
                   "day": "1",
-                  "title": "HOLIDAY BRUNCH",
-                  "badge": "IN PERSON",
-                  "time": "11:00 AM -2:00 PM",
-                  "location": "BARREL AND ROOST ",
-                  "description": "✨Join us for a delicious Holiday Brunch !!\n\n🥂🍽️🌿 Barrel and Roost                                                                                                               \n\n160 Route 35 South \n\nRed Bank, NJ 07701 \n\n✨Sunday, November 1, 2026✨ \n\n✨11:00 am - 2:00 pm✨ \n\nLet’s get festive and enjoy an afternoon of fun & food along with a holiday gift exchange! Please bring a $20 wrapped gift!🎁 💕Looking forward to seeing our members at this event🎊 ",
+                  "title": "TBD",
+                  "badge": "",
+                  "time": "",
+                  "location": "",
+                  "description": "",
                   "register": true,
                   "id": "november-1-holiday-brunch"
                 },

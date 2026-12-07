@@ -10,7 +10,7 @@
         "logoAlt": "Window Coverings Association of America",
         "title": "New Jersey & Southeastern Pennsylvania Chapter",
         "subtitle": "Window covering professionals across New Jersey and Southeastern Pennsylvania — education, collaboration, and connection.",
-        "image": "uploads/wcaa-instagram-photos/23_DTnYvGvDn8k_0.webp",
+        "image": "uploads/site/chapterholidaybrunch-c58c5148.jpg",
         "actions": [
           {
             "label": "Join / Renew",
@@ -291,18 +291,18 @@
               "items": [
                 {
                   "month": "January",
-                  "day": "1, 2027",
+                  "day": "1",
                   "title": "TBD",
                   "badge": "",
                   "time": "",
                   "location": "",
                   "description": "",
-                  "register": false,
+                  "register": true,
                   "id": "november-1-holiday-brunch"
                 },
                 {
                   "month": "February",
-                  "day": "18, 2027",
+                  "day": "18",
                   "title": "TBD",
                   "badge": "",
                   "time": "",
@@ -322,7 +322,7 @@
                 },
                 {
                   "month": "March",
-                  "day": "18, 2027",
+                  "day": "18",
                   "badge": "",
                   "title": "TBD",
                   "time": "",
@@ -331,7 +331,7 @@
                 },
                 {
                   "month": "April",
-                  "day": "29, 2027",
+                  "day": "29",
                   "badge": "",
                   "title": "Membership Drive",
                   "time": "",
@@ -348,53 +348,13 @@
                   "description": ""
                 },
                 {
-                  "month": "May",
-                  "day": "20",
-                  "badge": "",
-                  "title": "",
-                  "time": "",
-                  "location": "",
-                  "description": ""
-                },
-                {
-                  "month": "May",
-                  "day": "20, 2027",
-                  "title": "TBD"
-                },
-                {
-                  "month": "June",
-                  "day": "17, 2027",
-                  "title": "TBD"
-                },
-                {
-                  "month": "July",
-                  "day": "15, 2027",
-                  "title": "TBD"
-                },
-                {
-                  "month": "August",
-                  "day": "19, 2027",
-                  "title": "TBD"
-                },
-                {
-                  "month": "September",
-                  "day": "16, 2027",
-                  "title": "TBD"
-                },
-                {
-                  "month": "October",
-                  "day": "21, 2027",
-                  "title": "TBD"
-                },
-                {
-                  "month": "November",
-                  "day": "18, 2027",
-                  "title": "TBD"
-                },
-                {
-                  "month": "December",
-                  "day": "16, 2027",
-                  "title": "TBD"
+                  "month": "Jan",
+                  "day": "15",
+                  "badge": "In Person",
+                  "title": "Experience Trivantage: Presentation, Tour & Lunch",
+                  "time": "10:30 AM",
+                  "location": "Trivantage, Somerset, NJ",
+                  "description": "High-quality fabrics, threads, tools, and workroom supplies with Lisa Campbell, Market Manager – Workrooms."
                 }
               ]
             },
@@ -488,8 +448,7 @@
                   "alt": "Holiday Brunch 2026"
                 },
                 {
-                  "src": "uploads/site/img-8536-1-941b3a41.jpg",
-                  "alt": "Outgoing board members with LuAnn Nigara and Vin Nigara",
+                  "src": "uploads/site/image0-21-96f27e7c.jpg",
                   "caption": "Outgoing board members with LuAnn and Vin Nigara"
                 }
               ]

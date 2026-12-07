@@ -689,10 +689,10 @@
                 {
                   "n": "2",
                   "title": "Pay Chapter Dues",
-                  "text": "Once your National membership is active, select and pay your NJ/SEPA Chapter dues using the buttons below.\nAnnual Membership $70.00\nPay by January 31, 2027 and save $5.00 ($65.00)\nIf you refer a friend who becomes a member YOU will be rebated a $20.00 referral reward.\nPaying by Check:\nmail to Denise Canney\n4013 Hunt Drive \nDoylestown, Pa\nOr\nVENMO @irma-hanisch\n",
+                  "text": "Once your National membership is active, pay your NJ/SEPA Chapter dues. See the details on the next page.",
                   "action": {
-                    "label": "See Dues Below",
-                    "href": "#join-dues",
+                    "label": "Pay Chapter Dues",
+                    "href": "dues.html",
                     "variant": "outline"
                   }
                 }
@@ -754,6 +754,82 @@
                 {
                   "label": "Contact Us About Membership",
                   "href": "contact.html",
+                  "variant": "gold",
+                  "size": "lg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dues",
+      "navHref": "dues.html",
+      "title": "Chapter Dues — WCAA NJ & Southeastern PA Chapter",
+      "hero": {
+        "variant": "page",
+        "kicker": "Membership",
+        "title": "Chapter Dues"
+      },
+      "sections": [
+        {
+          "narrow": true,
+          "blocks": [
+            {
+              "type": "heading",
+              "kicker": "Annual Membership",
+              "title": "$70.00 per year",
+              "lede": "Pay by January 31, 2027 and save $5.00 ($65.00)."
+            },
+            {
+              "type": "text",
+              "align": "center",
+              "size": "md",
+              "text": "Chapter membership requires an active WCAA National membership. Once it is active, pay your NJ/SEPA Chapter dues using either option below."
+            },
+            {
+              "type": "text",
+              "align": "center",
+              "size": "md",
+              "text": "If you refer a friend who becomes a member, YOU will be rebated a $20.00 referral reward."
+            }
+          ]
+        },
+        {
+          "tint": true,
+          "blocks": [
+            {
+              "type": "cards",
+              "columns": 2,
+              "marker": "number",
+              "maxWidth": "880px",
+              "items": [
+                {
+                  "n": "1",
+                  "title": "Pay by check",
+                  "text": "Mail to:\nDenise Canney\n4013 Hunt Drive\nDoylestown, PA"
+                },
+                {
+                  "n": "2",
+                  "title": "Pay by Venmo",
+                  "text": "VENMO @irma-hanisch"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dark": true,
+          "tight": true,
+          "blocks": [
+            {
+              "type": "buttons",
+              "layout": "center",
+              "items": [
+                {
+                  "label": "Back to Join / Renew",
+                  "href": "join.html",
                   "variant": "gold",
                   "size": "lg"
                 }

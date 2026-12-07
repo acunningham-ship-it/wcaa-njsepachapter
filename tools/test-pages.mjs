@@ -227,6 +227,8 @@ const content = JSON.parse(read('content/pages.json'));
   has('contact.html', 'name="message"');
   has('join.html', 'active WCAA National membership');
   has('join.html', 'Corporate Membership Dues (Includes 2 Members)');
+  has('dues.html', 'Denise Canney');
+  has('join.html', 'href="dues.html"');
   has('404.html', 'We couldn’t find that page');
   has('404.html', 'Contact the Chapter');
   /* Match the class EXACTLY. A bare /wcaa-nav__link/ also matches the container's

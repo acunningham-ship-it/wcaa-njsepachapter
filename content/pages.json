@@ -291,7 +291,7 @@
               "items": [
                 {
                   "month": "January",
-                  "day": "1",
+                  "day": "1, 2027",
                   "title": "TBD",
                   "badge": "",
                   "time": "",
@@ -302,7 +302,7 @@
                 },
                 {
                   "month": "February",
-                  "day": "18",
+                  "day": "18, 2027",
                   "title": "TBD",
                   "badge": "",
                   "time": "",

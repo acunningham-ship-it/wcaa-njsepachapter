@@ -813,7 +813,14 @@
                 {
                   "n": "2",
                   "title": "Pay by Venmo",
-                  "text": "VENMO @irma-hanisch"
+                  "text": "VENMO @irma-hanisch",
+                  "action": {
+                    "label": "Pay on Venmo",
+                    "href": "https://venmo.com/u/Irma-Hanisch",
+                    "variant": "gold",
+                    "iconAfter": "assets/icons/external-link.svg",
+                    "iconSize": 14
+                  }
                 }
               ]
             }

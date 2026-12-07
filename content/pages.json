@@ -289,13 +289,13 @@
               "items": [
                 {
                   "month": "January",
-                  "day": "1, 2027",
+                  "day": "21, 2027",
                   "title": "TBD",
                   "badge": "",
                   "time": "",
                   "location": "",
                   "description": "",
-                  "register": true,
+                  "register": false,
                   "id": "november-1-holiday-brunch"
                 },
                 {
@@ -351,6 +351,31 @@
                   "description": ""
                 },
                 {
+                  "month": "JUNE ",
+                  "day": "17, 2027",
+                  "title": "TBD"
+                },
+                {
+                  "month": "JULY ",
+                  "day": "15, 2027",
+                  "title": "TBD"
+                },
+                {
+                  "month": "AUGUST",
+                  "day": "19, 2027",
+                  "title": "TBD"
+                },
+                {
+                  "month": "SEPTEMBER",
+                  "day": "16, 2027",
+                  "title": "TBD"
+                },
+                {
+                  "month": "OCTOBER ",
+                  "day": "21, 2027",
+                  "title": "TBD"
+                },
+                {
                   "month": "",
                   "day": "",
                   "badge": "In Person",
@@ -358,6 +383,16 @@
                   "time": "",
                   "location": "",
                   "description": ""
+                },
+                {
+                  "month": "NOVEMBER",
+                  "day": "18, 2027",
+                  "title": "TBD"
+                },
+                {
+                  "month": "DECEMBER",
+                  "day": "16, 2027",
+                  "title": "TBD"
                 }
               ]
             },

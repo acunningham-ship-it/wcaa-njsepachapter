@@ -290,11 +290,6 @@
               "gap": "var(--space-5)",
               "items": [
                 {
-                  "month": "July",
-                  "day": "15",
-                  "title": "TBD"
-                },
-                {
                   "month": "January",
                   "day": "1",
                   "title": "TBD",
@@ -302,7 +297,7 @@
                   "time": "",
                   "location": "",
                   "description": "",
-                  "register": false,
+                  "register": true,
                   "id": "november-1-holiday-brunch"
                 },
                 {
@@ -353,23 +348,13 @@
                   "description": ""
                 },
                 {
-                  "month": "May",
-                  "day": "20",
-                  "badge": "",
-                  "title": "",
-                  "time": "",
-                  "location": "",
-                  "description": ""
-                },
-                {
-                  "month": "May",
-                  "day": "20",
-                  "title": "TBD"
-                },
-                {
-                  "month": "June",
-                  "day": "17",
-                  "title": "TBD"
+                  "month": "Jan",
+                  "day": "15",
+                  "badge": "In Person",
+                  "title": "Experience Trivantage: Presentation, Tour & Lunch",
+                  "time": "10:30 AM",
+                  "location": "Trivantage, Somerset, NJ",
+                  "description": "High-quality fabrics, threads, tools, and workroom supplies with Lisa Campbell, Market Manager – Workrooms."
                 }
               ]
             },
@@ -463,9 +448,8 @@
                   "alt": "Holiday Brunch 2026"
                 },
                 {
-                  "src": "uploads/site/img-8536-1-941b3a41.jpg",
-                  "alt": "Outgoing board members with LuAnn Nigara and Vin Nigara",
-                  "caption": "Outgoing board members with LuAnn and Vin Nigara"
+                  "src": "uploads/site/img-8536-5-1024cf53.jpg",
+                  "caption": "Outgoing Board members with LuAnn and Vin Nigara"
                 }
               ]
             },

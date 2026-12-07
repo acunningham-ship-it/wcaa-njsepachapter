@@ -288,11 +288,6 @@
               "gap": "var(--space-5)",
               "items": [
                 {
-                  "month": "May ",
-                  "day": "20, 2027",
-                  "title": "TBD"
-                },
-                {
                   "month": "January",
                   "day": "1",
                   "title": "TBD",
@@ -340,6 +335,11 @@
                   "time": "",
                   "location": "",
                   "description": ""
+                },
+                {
+                  "month": "May ",
+                  "day": "20, 2027",
+                  "title": "TBD"
                 },
                 {
                   "month": "May",

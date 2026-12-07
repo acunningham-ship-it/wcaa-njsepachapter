@@ -290,11 +290,6 @@
               "gap": "var(--space-5)",
               "items": [
                 {
-                  "month": "May",
-                  "day": "20",
-                  "title": "TBD"
-                },
-                {
                   "month": "January",
                   "day": "1",
                   "title": "TBD",
@@ -302,7 +297,7 @@
                   "time": "",
                   "location": "",
                   "description": "",
-                  "register": true,
+                  "register": false,
                   "id": "november-1-holiday-brunch"
                 },
                 {
@@ -360,6 +355,11 @@
                   "time": "",
                   "location": "",
                   "description": ""
+                },
+                {
+                  "month": "May",
+                  "day": "20",
+                  "title": "TBD"
                 }
               ]
             },

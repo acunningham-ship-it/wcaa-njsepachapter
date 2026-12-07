@@ -71,11 +71,6 @@
               "aspect": "1 / 1",
               "items": [
                 {
-                  "src": "uploads/site/red-save-the-date-christmas-invitation-ac15e317.jpg",
-                  "alt": "Test",
-                  "caption": "Holiday Brunch"
-                },
-                {
                   "src": "uploads/wcaa-instagram-photos/33_DO1oSklDkk7_1.webp",
                   "alt": "Trim workshop at Stout Textiles"
                 },
@@ -87,6 +82,9 @@
                   "src": "uploads/wcaa-instagram-photos/29_DRTZodOjsS__0.webp",
                   "alt": "Holiday cookie-decorating social",
                   "caption": "WCAA Stand"
+                },
+                {
+                  "src": "uploads/site/chapterholidaybrunch-37720d5c.jpg"
                 }
               ]
             },
@@ -502,8 +500,8 @@
                   "type": "heading",
                   "align": "left",
                   "size": "sm",
-                  "title": "Chapter Contact",
-                  "lede": "We meet monthly and invite you to contact us about membership."
+                  "title": "Chapter contact",
+                  "lede": "Denise Canney  973-420-8082\ndcanney@verizon.net\nHelene Marcovecchio 856-296-2302\nhpminteriors@comcast.net"
                 },
                 {
                   "type": "iconRows",

@@ -510,25 +510,6 @@
                   "layout": "stack",
                   "items": [
                     {
-                      "icon": "assets/icons/phone.svg",
-                      "lines": [
-                        [
-                          {
-                            "text": "Marie Weaverling",
-                            "strong": true
-                          },
-                          {
-                            "text": ", Chapter President"
-                          }
-                        ],
-                        [
-                          {
-                            "text": "(610) 331-5474"
-                          }
-                        ]
-                      ]
-                    },
-                    {
                       "icon": "assets/icons/instagram.svg",
                       "lines": [
                         [

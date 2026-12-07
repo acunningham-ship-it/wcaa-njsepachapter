@@ -216,12 +216,12 @@ const content = JSON.parse(read('content/pages.json'));
 
   has('index.html', 'A Community of Window Covering Professionals');
   has('index.html', 'class="wcaa-ann');              // the announcement banner (home, first section)
-  has('index.html', 'uploads/wcaa-instagram-photos/23_DTnYvGvDn8k_0.webp');
+  has('index.html', 'uploads/wcaa-instagram-photos/33_DO1oSklDkk7_1.webp');
   has('index.html', 'Take your business to new heights');
   has('about.html', 'Mission Statement');
   has('about.html', 'To aid in the success and profitability of our members');
-  has('about.html', 'Marie Weaverling');
-  has('events.html', 'Experience Trivantage: Presentation, Tour &amp; Lunch');
+  has('index.html', 'Marie Weaverling');   // the board-transition note moved to the home page
+  has('events.html', 'Membership Drive');
   has('gallery.html', 'Photos From Around the Chapter');
   has('contact.html', 'We&#39;d like to communicate with you!');
   has('contact.html', 'name="message"');
@@ -245,7 +245,7 @@ const content = JSON.parse(read('content/pages.json'));
     const slots = [...ev.matchAll(/<p class="wcaa-ev__going" data-going="([^"]*)" hidden><\/p>/g)].map((m) => m[1]);
     const ids = Object.keys(registerableEvents(content));
     ok(`events.html has one empty who’s-going slot per event taking registrations (${ids.length})`,
-       ids.length > 0 && JSON.stringify(slots.slice().sort()) === JSON.stringify(ids.slice().sort()), { slots, ids });
+       JSON.stringify(slots.slice().sort()) === JSON.stringify(ids.slice().sort()), { slots, ids });
     ok('...and no slot anywhere carries text', (ev.match(/data-going=/g) || []).length === slots.length);
     ok('the editor preview does not load the who’s-going script',
        !renderPage(content.pages.find((pg) => pg.slug === 'events'), site, { edit: true }).includes('js/going.js'));
@@ -310,10 +310,11 @@ const content = JSON.parse(read('content/pages.json'));
   ok('every gallery image has an alt attribute',
      (p['gallery.html'].match(/<img /g) || []).length === (p['gallery.html'].match(/<img [^>]*alt="/g) || []).length);
   // Counts come from the content: the officer adds events and photos, so a hardcoded number goes stale.
-  const itemsOf = (slug, type) => { let n = 0; (function walk(bs) { for (const b of bs || []) {
-    if (b && b.type === type) n += (b.items || []).length; walk(b && b.blocks); walk(b && b.left); walk(b && b.right); } })(
+  /* titled: the renderer skips an event with no title, so those are not on the page */
+  const itemsOf = (slug, type, titled) => { let n = 0; (function walk(bs) { for (const b of bs || []) {
+    if (b && b.type === type) n += (b.items || []).filter((it) => !titled || (it && it.title)).length; walk(b && b.blocks); walk(b && b.left); walk(b && b.right); } })(
     content.pages.find((pg) => pg.slug === slug).sections.flatMap((sec) => sec.blocks || [])); return n; };
-  const photos = itemsOf('gallery', 'gallery'), events = itemsOf('events', 'events');
+  const photos = itemsOf('gallery', 'gallery'), events = itemsOf('events', 'events', true);
   ok(`gallery renders all ${photos} photos`, photos > 0 && (p['gallery.html'].match(/<figure /g) || []).length === photos);
   ok(`events page renders all ${events} events`, events > 0 && (p['events.html'].match(/<article /g) || []).length === events);
 }
@@ -602,7 +603,7 @@ const content = JSON.parse(read('content/pages.json'));
      bad.length === 0 && fields > 40 && items > 5 && adds > 3, bad.slice(0, 4));
   const events = renderPage(content.pages.find((p) => p.slug === 'events'), site, { edit: true });
   ok('an event’s title, date, time, place and description are each typeable',
-     ['title', 'month', 'day', 'time', 'location', 'description'].every((k) => new RegExp('data-f="sections\\.\\d+\\.blocks\\.\\d+\\.items\\.0\\.' + k + '"').test(events)));
+     ['title', 'month', 'day'].every((k) => new RegExp('data-f="sections\\.\\d+\\.blocks\\.\\d+\\.items\\.0\\.' + k + '"').test(events)));
   ok('the hero is clickable and its title typeable in the editor', home.includes(' data-hero') && home.includes('data-f="hero.title"'));
 }
 

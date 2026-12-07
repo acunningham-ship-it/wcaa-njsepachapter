@@ -290,6 +290,11 @@
               "gap": "var(--space-5)",
               "items": [
                 {
+                  "month": "June",
+                  "day": "17",
+                  "title": "TBD"
+                },
+                {
                   "month": "January",
                   "day": "1",
                   "title": "TBD",

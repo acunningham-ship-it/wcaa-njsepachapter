@@ -719,19 +719,19 @@
                   "label": "Individual Membership Dues",
                   "size": "lg",
                   "fullWidth": true,
-                  "href": "contact.html"
+                  "href": "dues.html"
                 },
                 {
                   "label": "Corporate Membership Dues (Includes 2 Members)",
                   "size": "lg",
                   "fullWidth": true,
-                  "href": "contact.html"
+                  "href": "dues.html"
                 },
                 {
                   "label": "Add-on Employee (Corporate Members Only)",
                   "variant": "outline",
                   "fullWidth": true,
-                  "href": "contact.html"
+                  "href": "dues.html"
                 }
               ]
             }
@@ -808,7 +808,7 @@
                 {
                   "n": "1",
                   "title": "Pay by check",
-                  "text": "Mail to Denise Canney, 4013 Hunt Drive, Doylestown, PA"
+                  "text": "Mail to Denise Canney, 4013 Hunt Drive, Doylestown, PA 18902"
                 },
                 {
                   "n": "2",

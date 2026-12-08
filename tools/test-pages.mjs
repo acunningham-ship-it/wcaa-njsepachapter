@@ -228,6 +228,7 @@ const content = JSON.parse(read('content/pages.json'));
   has('join.html', 'active WCAA National membership');
   has('join.html', 'Corporate Membership Dues (Includes 2 Members)');
   has('dues.html', 'Denise Canney');
+  has('dues.html', 'Doylestown, PA 18902');
   has('dues.html', 'src="uploads/site/venmo-qr-irma-hanisch.webp"');
   has('dues.html', 'alt="Venmo QR code for @Irma-Hanisch"');
   has('join.html', 'href="dues.html"');
@@ -531,7 +532,7 @@ const content = JSON.parse(read('content/pages.json'));
      ['Individual Membership Dues', 'Corporate Membership Dues (Includes 2 Members)',
       'Add-on Employee (Corporate Members Only)'].every((label) => {
        const m = pages['join.html'].match(new RegExp('<a ([^>]*)>' + label.replace(/[()]/g, '\\$&') + '</a>'));
-       return m && /href="contact\.html"/.test(m[1]);
+       return m && /href="dues\.html"/.test(m[1]);
      }), pages['join.html'].match(/<a [^>]*wcaa-btn--full[^>]*>/g));
 }
 

@@ -39,7 +39,7 @@ const TEXT_KEYS = [
   'title', 'text', 'label', 'caption', 'alt', 'kicker', 'lede', 'name', 'role', 'note',
   'heading', 'month', 'day', 'badge', 'time', 'location', 'description', 'submitLabel',
   'n', 'phone', 'email', 'src', 'href', 'icon', 'iconAfter', 'id', 'type', 'slug', 'meetingLink', 'image', 'video',
-  'videoFile', 'tone', 'linkLabel',
+  'videoFile', 'tone', 'linkLabel', 'imageAlt',
 ];
 
 function checkTextKeys(value, path) {

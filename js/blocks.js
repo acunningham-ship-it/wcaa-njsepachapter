@@ -190,6 +190,16 @@ function pageHasForm(page) {
 
 /* ---------- blocks ---------- */
 
+/* An optional picture on a numbered card (the Venmo QR code on the dues page). Same safeSrc gate as
+   every other photo; capped at 220px wide so it never overflows a phone-width card. */
+function cardImage(it) {
+  const src = safeSrc(it && it.image);
+  return src
+    ? '<img src="' + attr(src) + '" alt="' + attr(it.imageAlt || '') + '" loading="lazy" width="220" height="202"' +
+      ' style="display:block;width:100%;max-width:220px;height:auto;border-radius:var(--radius-md)">'
+    : '';
+}
+
 const BLOCKS = {
   heading(b, site, ed) {
     const align = headAlign(b.align);
@@ -286,6 +296,7 @@ const BLOCKS = {
             '<h3 style="font-family:var(--font-display);font-size:var(--text-xl);color:var(--text-heading);margin:0"' + F(ie, 'title') + '>' +
             esc(it.title) + '</h3>' +
             '<p style="font-size:15px;line-height:1.55;color:var(--text-body);margin:0;flex:1"' + F(ie, 'text') + '>' + esc(it.text) + '</p>' +
+            cardImage(it) +
             buttonTag(it.action) +
             '</div>'
           );

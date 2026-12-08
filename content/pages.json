@@ -814,6 +814,8 @@
                   "n": "2",
                   "title": "Pay by Venmo",
                   "text": "VENMO @irma-hanisch",
+                  "image": "uploads/site/venmo-qr-irma-hanisch.webp",
+                  "imageAlt": "Venmo QR code for @Irma-Hanisch",
                   "action": {
                     "label": "Pay on Venmo",
                     "href": "https://venmo.com/u/Irma-Hanisch",

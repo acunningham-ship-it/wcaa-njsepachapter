@@ -228,6 +228,8 @@ const content = JSON.parse(read('content/pages.json'));
   has('join.html', 'active WCAA National membership');
   has('join.html', 'Corporate Membership Dues (Includes 2 Members)');
   has('dues.html', 'Denise Canney');
+  has('dues.html', 'src="uploads/site/venmo-qr-irma-hanisch.webp"');
+  has('dues.html', 'alt="Venmo QR code for @Irma-Hanisch"');
   has('join.html', 'href="dues.html"');
   has('404.html', 'We couldn’t find that page');
   has('404.html', 'Contact the Chapter');

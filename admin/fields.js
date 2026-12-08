@@ -64,6 +64,8 @@ export const FIELDS = {
       { key: 'text', kind: 'long', label: 'Card text' },
       { key: 'icon', kind: 'image', label: 'Icon', hint: 'assets/icons/…' },
       { key: 'n', kind: 'text', label: 'Number', hint: 'Only for numbered cards' },
+      { key: 'image', kind: 'image', label: 'Picture', hint: 'Optional, numbered cards only (for example a QR code)' },
+      { key: 'imageAlt', kind: 'text', label: 'Picture description', hint: 'Read aloud for people who cannot see it' },
     ] },
   ],
   events: [

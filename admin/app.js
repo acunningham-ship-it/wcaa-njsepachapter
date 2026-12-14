@@ -253,6 +253,18 @@ function wirePreview(doc) {
     b.textContent = '✎ Banner photo and buttons';
     hero.append(b);
   }
+  for (const ann of doc.querySelectorAll('[data-edit-type=announcement]')) {
+    const card = ann.querySelector('.wcaa-ann');
+    if (!card) continue;
+    let path;
+    try { path = pathKey(JSON.parse(ann.getAttribute('data-edit'))); } catch { continue; }
+    const b = doc.createElement('button');
+    b.type = 'button';
+    b.className = 'wcaa-edit-details';
+    b.setAttribute('data-open-block', path);
+    b.textContent = '✎ Announcement details';
+    card.append(b);
+  }
 
   doc.addEventListener('input', (ev) => {
     const n = ev.target && ev.target.closest ? ev.target.closest('[data-f]') : null;
@@ -287,6 +299,11 @@ function wirePreview(doc) {
       ev.stopPropagation();
       const target = open.getAttribute('data-open');
       return openDrawer(target === 'hero' ? { kind: 'hero' } : { kind: 'item', path: target });
+    }
+    const openBlock = t.closest('[data-open-block]');
+    if (openBlock) {
+      ev.stopPropagation();
+      return openDrawer({ kind: 'block', path: openBlock.getAttribute('data-open-block') });
     }
     if (t.closest('[data-f]')) return;   // typing in place: the caret is already there
     ev.stopPropagation();
@@ -552,6 +569,10 @@ function renderField(obj, spec) {
     input.readOnly = true; input.placeholder = 'No video yet. Press “Choose a video…”';
     row.append(videoUploadButton(input, obj, spec.key));
   }
+  if (spec.kind === 'pdf') {
+    input.readOnly = true; input.placeholder = 'No PDF yet. Press “Choose a PDF…”';
+    row.append(pdfUploadButton(input, obj, spec.key));
+  }
   return row;
 }
 
@@ -629,6 +650,15 @@ function uploadButton(input, obj, key) {
   const picker = el('input', { type: 'file', accept: PHOTO_ACCEPT, className: 'hidden-file' });
   const button = el('button', { className: 'btn btn--quiet', type: 'button', textContent: 'Choose a photo…',
     onclick: () => picker.click() });
+  const clear = el('button', { className: 'btn btn--danger btn--sm', type: 'button', textContent: 'Remove photo',
+    hidden: !obj[key],
+    onclick: () => {
+      input.value = '';
+      delete obj[key];
+      clear.hidden = true;
+      state.notice = 'Photo removed. Press “Save changes” to publish.';
+      changed({ now: true });
+    } });
   picker.onchange = async () => {
     const file = picker.files && picker.files[0];
     if (!file) return;
@@ -645,6 +675,7 @@ function uploadButton(input, obj, key) {
       if (!res.ok || !body.ok || !body.src) throw new Error(body.error || 'Upload failed.');   // /api/upload answers { src }
       input.value = body.src;
       obj[key] = body.src;
+      clear.hidden = false;
       localUploads.set(body.src, URL.createObjectURL(photo));
       state.notice = 'Photo added. ' + (note ? note + ' ' : '') + 'It isn’t on the website yet: press “Save changes” to publish it.';
       changed({ now: true });
@@ -656,7 +687,59 @@ function uploadButton(input, obj, key) {
       picker.value = '';   // so choosing the same file again (after an error) still does something
     }
   };
-  return el('span', { className: 'upload-wrap' }, [button, picker]);
+  return el('span', { className: 'upload-wrap' }, [button, clear, picker]);
+}
+
+/* A PDF flyer, agenda or form for an event or announcement. Sent straight to /api/upload (dest "docs"),
+   never passed through photo.js. Same 10 MB cap the server enforces. */
+const PDF_MAX = 10 * 1024 * 1024;
+function pdfUploadButton(input, obj, key) {
+  const picker = el('input', { type: 'file', accept: 'application/pdf,.pdf', className: 'hidden-file' });
+  const button = el('button', { className: 'btn btn--quiet', type: 'button', textContent: 'Choose a PDF…',
+    onclick: () => picker.click() });
+  const clear = el('button', { className: 'btn btn--danger btn--sm', type: 'button', textContent: 'Remove PDF',
+    hidden: !obj[key],
+    onclick: () => {
+      input.value = '';
+      delete obj[key];
+      clear.hidden = true;
+      state.notice = 'PDF removed. Press “Save changes” to publish.';
+      changed({ now: true });
+    } });
+  picker.onchange = async () => {
+    const file = picker.files && picker.files[0];
+    if (!file) return;
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+    if (!isPdf) { alert('That file couldn’t be added. Please choose a PDF file.'); picker.value = ''; return; }
+    if (file.size > PDF_MAX) {
+      alert('That PDF is ' + Math.round(file.size / 1048576) + ' MB. PDFs uploaded here must be under 10 MB.');
+      picker.value = '';
+      return;
+    }
+    button.textContent = 'Uploading PDF…';
+    button.disabled = true;
+    try {
+      const form = new FormData();
+      form.append('file', new File([file], file.name || 'document.pdf', { type: 'application/pdf' }));
+      form.append('dest', 'docs');
+      const res = await fetch('../api/upload', { method: 'POST', body: form });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok || !body.src) throw new Error(body.error || 'Upload failed.');
+      input.value = body.src;
+      obj[key] = body.src;
+      clear.hidden = false;
+      localUploads.set(body.src, URL.createObjectURL(file));
+      state.notice = 'PDF added. It isn’t on the website yet: press “Save changes” to publish it.';
+      changed({ now: true });
+    } catch (e) {
+      alert('That PDF couldn’t be uploaded. ' + (e.message || ''));
+    } finally {
+      button.textContent = 'Choose a PDF…';
+      button.disabled = false;
+      picker.value = '';
+    }
+  };
+  return el('span', { className: 'upload-wrap' }, [button, clear, picker]);
 }
 
 /* A short video file for a gallery photo. No converting here (a browser can't re-encode video

@@ -19,7 +19,7 @@
  * the default. That is the difference between a CMS that writes CSS from a menu
  * and one that writes CSS from user input.
  */
-import { esc, attr, safeHref, safeSrc, safeVideoSrc, safeMeetingUrl, videoEmbed } from './render.js';
+import { esc, attr, safeHref, safeSrc, safeVideoSrc, safePdf, safeMeetingUrl, videoEmbed } from './render.js';
 
 /* ---------- style-value allowlists ---------- */
 
@@ -225,18 +225,29 @@ const BLOCKS = {
   announcement(b, site, ed) {
     const title = typeof b.title === 'string' ? b.title.trim() : '';
     const text = typeof b.text === 'string' ? b.text.trim() : '';
-    if (!title && !text) return '';
+    const pic = safeSrc(b.image);
+    const pdf = safePdf(b.pdf);
+    if (!title && !text && !pic && !pdf) return '';
     const urgent = b.tone === 'urgent';
     const kicker = typeof b.kicker === 'string' && b.kicker.trim() ? b.kicker : (urgent ? 'Urgent' : 'Announcement');
     const button = b.linkLabel && safeHref(b.href)
       ? buttonTag({ label: b.linkLabel, href: b.href, variant: urgent ? 'primary' : 'gold', size: 'md' })
+      : '';
+    const pdfLabel = typeof b.pdfLabel === 'string' && b.pdfLabel.trim() ? b.pdfLabel.trim() : 'View PDF';
+    const pdfBtn = pdf
+      ? '<a class="wcaa-btn wcaa-btn--outline wcaa-btn--md wcaa-ev__pdf" href="' + attr(pdf) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="wcaa-ev__pdf-tag" aria-hidden="true">PDF</span> ' + esc(pdfLabel) + '</a>'
+      : '';
+    const media = pic
+      ? '<div class="wcaa-ann__media"><img src="' + attr(pic) + '" alt="' + attr(title || 'Announcement photo') + '" loading="lazy"></div>'
       : '';
     return (
       '<div class="wcaa-ann' + (urgent ? ' wcaa-ann--urgent' : '') + '" role="' + (urgent ? 'alert' : 'status') + '">' +
       '<div class="wcaa-ann__kicker"' + (b.kicker ? F(ed, 'kicker') : '') + '>' + esc(kicker) + '</div>' +
       (title ? '<h2 class="wcaa-ann__title"' + F(ed, 'title') + '>' + esc(b.title) + '</h2>' : '') +
       (text ? '<p class="wcaa-ann__text"' + F(ed, 'text') + '>' + esc(b.text) + '</p>' : '') +
-      (button ? '<div class="wcaa-ann__actions">' + button + '</div>' : '') +
+      media +
+      (button || pdfBtn ? '<div class="wcaa-ann__actions">' + button + pdfBtn + '</div>' : '') +
       '</div>'
     );
   },
@@ -377,6 +388,14 @@ const BLOCKS = {
         const join = meeting
           ? '<a class="wcaa-btn wcaa-btn--outline wcaa-btn--lg" href="' + attr(meeting) + '" target="_blank" rel="noreferrer">Join the meeting</a>'
           : '';
+        /* Optional PDF attachment (flyer, agenda, form). Only files committed under uploads/docs/
+           pass safePdf(); opens in a new tab with noopener noreferrer. */
+        const pdf = safePdf(e.pdf);
+        const pdfLabel = typeof e.pdfLabel === 'string' && e.pdfLabel.trim() ? e.pdfLabel.trim() : 'View PDF';
+        const pdfBtn = pdf
+          ? '<a class="wcaa-btn wcaa-btn--outline wcaa-btn--lg wcaa-ev__pdf" href="' + attr(pdf) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="wcaa-ev__pdf-tag" aria-hidden="true">PDF</span> ' + esc(pdfLabel) + '</a>'
+          : '';
         /* The event's picture (usually the same image the chapter posts as a social-media ad). Same
            safeSrc gate as every other photo, so only a file this site holds can appear. */
         const pic = safeSrc(e.image);
@@ -393,7 +412,7 @@ const BLOCKS = {
           (meta ? '<div class="wcaa-ev__meta">' + meta + '</div>' : '') +
           (e.description ? '<p class="wcaa-ev__desc"' + F(ie, 'description') + '>' + esc(e.description) + '</p>' : '') +
           (href ? '<a class="wcaa-ev__link" href="' + attr(href) + '">' + esc(e.linkLabel || 'Event Details') + ' →</a>' : '') +
-          (reg || join ? '<div class="wcaa-ev__actions">' + reg + registrants + join + '</div>' : '') +
+          (reg || join || pdfBtn ? '<div class="wcaa-ev__actions">' + reg + registrants + join + pdfBtn + '</div>' : '') +
           /* Who's going: an EMPTY slot that js/going.js fills from /api/attendees when the page
              is viewed. Names never enter this markup: it is committed to a public repo. */
           (reg ? '<p class="wcaa-ev__going" data-going="' + attr(e.id) + '" hidden></p>' : '') +

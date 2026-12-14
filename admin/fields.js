@@ -9,7 +9,7 @@
  * here, so adding a block to the renderer and forgetting the editor is a failing
  * test rather than a mystery.
  *
- * Field kinds: text · long · check · number · select · image · video · link · items
+ * Field kinds: text · long · check · number · select · image · video · pdf · link · items
  * `items` fields describe a repeating row and carry their own sub-fields.
  */
 
@@ -30,6 +30,9 @@ export const FIELDS = {
       hint: '“notice” is a gold banner; “urgent” is red, for a cancellation or anything people must see.' },
     { key: 'title', kind: 'text', label: 'Headline', hint: 'Clear the headline and the message to take the banner off the website.' },
     { key: 'text', kind: 'long', label: 'Message' },
+    { key: 'image', kind: 'image', label: 'Photo', hint: 'Optional. A flyer or picture to show with this announcement.' },
+    { key: 'pdf', kind: 'pdf', label: 'PDF attachment', hint: 'Optional. A flyer, agenda, or form visitors can open as a PDF (under 10 MB).' },
+    { key: 'pdfLabel', kind: 'text', label: 'PDF link text', hint: 'Optional. Defaults to “View PDF”.' },
     { key: 'linkLabel', kind: 'text', label: 'Button wording', hint: 'Optional. For example: Register on the Events page' },
     { key: 'href', kind: 'link', label: 'Button links to', hint: 'Optional. For example: events.html, or a full https:// address' },
     { key: 'kicker', kind: 'text', label: 'Small line above the headline', hint: 'Optional. Leave empty for “Announcement” (or “Urgent”).' },
@@ -79,6 +82,8 @@ export const FIELDS = {
       { key: 'location', kind: 'text', label: 'Place' },
       { key: 'description', kind: 'long', label: 'Description' },
       { key: 'image', kind: 'image', label: 'Event picture', hint: 'Optional. The picture you use to advertise the event.' },
+      { key: 'pdf', kind: 'pdf', label: 'PDF attachment', hint: 'Optional. A flyer, agenda, or form visitors can open as a PDF (under 10 MB).' },
+      { key: 'pdfLabel', kind: 'text', label: 'PDF link text', hint: 'Optional. Defaults to “View PDF”.' },
       { key: 'href', kind: 'link', label: 'More details link', hint: 'Optional. Leave empty if there isn’t one.' },
       { key: 'register', kind: 'check', label: 'Let people register on the website',
         hint: 'Adds a “Register for this event” button. You’ll see who registered under Event sign-ups.' },

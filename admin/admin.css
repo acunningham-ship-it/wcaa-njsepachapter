@@ -54,7 +54,7 @@ textarea.input { resize: vertical; }
 .input:focus { border-color: var(--blue-700); outline: none; box-shadow: 0 0 0 3px rgba(14,87,160,.25); }
 .hint { color: var(--neutral-600); margin: 0 0 var(--space-4); }
 .hidden-file { display: none; }
-.upload-wrap { display: block; margin-top: 8px; }
+.upload-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 
 /* ---------- sign in ---------- */
 #signin {

@@ -20,7 +20,7 @@
  * guess every context the value later lands in.
  */
 import { BLOCK_TYPES, EVENT_ID, eventItems } from './blocks.js';
-import { safeMeetingUrl, safeSrc, safeHref, safeVideoSrc, videoEmbed } from './render.js';
+import { safeMeetingUrl, safeSrc, safeHref, safeVideoSrc, safePdf, videoEmbed } from './render.js';
 
 /* A slug becomes a filename. Leading digit allowed so "404" can exist; no dots
    and no slashes, so it cannot traverse or pick its own extension. */
@@ -39,7 +39,7 @@ const TEXT_KEYS = [
   'title', 'text', 'label', 'caption', 'alt', 'kicker', 'lede', 'name', 'role', 'note',
   'heading', 'month', 'day', 'badge', 'time', 'location', 'description', 'submitLabel',
   'n', 'phone', 'email', 'src', 'href', 'icon', 'iconAfter', 'id', 'type', 'slug', 'meetingLink', 'image', 'video',
-  'videoFile', 'tone', 'linkLabel', 'imageAlt',
+  'videoFile', 'tone', 'linkLabel', 'imageAlt', 'pdf', 'pdfLabel',
 ];
 
 function checkTextKeys(value, path) {
@@ -130,6 +130,12 @@ function checkEvent(e, p) {
   if (e.image !== undefined && e.image !== '' && (typeof e.image !== 'string' || !safeSrc(e.image))) {
     return err(p + '.image', 'isn’t a picture on this site. Use “Choose a photo…” to add one.');
   }
+  if (e.pdf !== undefined && e.pdf !== '' && (typeof e.pdf !== 'string' || !safePdf(e.pdf))) {
+    return err(p + '.pdf', 'isn’t a PDF on this site. Use “Choose a PDF…” to add one, or clear it.');
+  }
+  if (e.pdfLabel !== undefined && e.pdfLabel !== '' && (typeof e.pdfLabel !== 'string' || e.pdfLabel.length > 120)) {
+    return err(p + '.pdfLabel', 'must be short text (120 characters or fewer).');
+  }
   if (e.register && !hasId) return err(p, 'takes registrations but has no registration id. Reopen it in the editor and save again.');
   const link = typeof e.meetingLink === 'string' ? e.meetingLink.trim() : '';
   if (e.meetingLink !== undefined && typeof e.meetingLink !== 'string') return err(p + '.meetingLink', 'must be a link.');
@@ -194,6 +200,15 @@ function checkBlocks(blocks, path, depth) {
       }
       if (hasLabel && !hasHref) return err(p + '.href', 'is empty, so the button would go nowhere. Add the link, or clear the button wording.');
       if (hasHref && !hasLabel) return err(p + '.linkLabel', 'is empty, so the link would have no button. Type the button wording, or clear the link.');
+      if (b.image !== undefined && b.image !== '' && (typeof b.image !== 'string' || !safeSrc(b.image))) {
+        return err(p + '.image', 'isn’t a picture on this site. Use “Choose a photo…” to add one, or clear it.');
+      }
+      if (b.pdf !== undefined && b.pdf !== '' && (typeof b.pdf !== 'string' || !safePdf(b.pdf))) {
+        return err(p + '.pdf', 'isn’t a PDF on this site. Use “Choose a PDF…” to add one, or clear it.');
+      }
+      if (b.pdfLabel !== undefined && b.pdfLabel !== '' && (typeof b.pdfLabel !== 'string' || b.pdfLabel.length > 120)) {
+        return err(p + '.pdfLabel', 'must be short text (120 characters or fewer).');
+      }
     }
     if (b.type === 'group' || b.type === 'split') {
       if (depth >= LIMITS.depth) return err(p, `is nested more than ${LIMITS.depth} levels deep.`);

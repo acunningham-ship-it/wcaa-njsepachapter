@@ -9,21 +9,26 @@
    base64 copy in memory to commit it. Longer videos belong on YouTube/Facebook/Instagram, pasted as
    a link — the site manager says so when a file is too big.
 
+   Documents (dest "docs"): a PDF up to 10 MB goes to uploads/docs/ (js/render.js safePdf).
+
    The destination is never a caller-supplied path: "dest" is a short name that is
    looked up in DESTS, and anything not in that table is rejected. A caller can
-   therefore not write outside these two folders, and cannot traverse out of them —
+   therefore not write outside these folders, and cannot traverse out of them —
    the filename is rebuilt from a slug plus random hex, never from user input. */
 import { json, requireSession, ghPutFile, bytesToBase64, missingEnv } from './_lib.js';
 
-const MAX_BYTES = 20 * 1024 * 1024;   // a backstop: the site manager shrinks photos to 5 MB / 2400 px before sending
+const MAX_BYTES = 20 * 1024 * 1024;      // a backstop: the site manager shrinks photos to 5 MB / 2400 px before sending
+const MAX_PDF_BYTES = 10 * 1024 * 1024;  // PDF flyers, agendas and forms for events/announcements
 const EXT_FOR = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 const VIDEO_EXT_FOR = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov' };
+const PDF_EXT_FOR = { 'application/pdf': 'pdf' };
 
 /* name the client may ask for -> the only folders this endpoint can ever write to */
 const DESTS = {
   gallery: 'uploads/gallery/',  // Gallery-page photos (content/gallery.json)
-  site: 'uploads/site/',        // photos placed on Home / About (content/site.json *_src keys)
+  site: 'uploads/site/',        // photos placed on Home / About / Events (js/render.js safeSrc)
   video: 'uploads/videos/',     // short video files for the gallery (js/render.js safeVideoSrc)
+  docs: 'uploads/docs/',        // PDF flyers and handouts for events/announcements (js/render.js safePdf)
 };
 
 export async function onRequest(context) {
@@ -65,20 +70,28 @@ export async function onRequest(context) {
   if (!dir) return json({ ok: false, error: 'We don’t know where that photo should go.' }, 400);
 
   const isVideo = dest === 'video';
-  const ext = isVideo ? VIDEO_EXT_FOR[contentType] : EXT_FOR[contentType];
-  const thing = isVideo ? 'video' : 'photo';
+  const isPdf = dest === 'docs';
+  const ext = isVideo ? VIDEO_EXT_FOR[contentType] : isPdf ? PDF_EXT_FOR[contentType] : EXT_FOR[contentType];
+  const thing = isVideo ? 'video' : isPdf ? 'PDF' : 'photo';
   if (!ext) {
-    return json({ ok: false, error: isVideo ? 'Videos need to be an MP4, MOV or WebM file.' : 'Photos need to be a JPG, PNG, or WebP image.' }, 400);
+    return json({ ok: false, error: isVideo
+      ? 'Videos need to be an MP4, MOV or WebM file.'
+      : isPdf
+        ? 'Documents need to be a PDF file.'
+        : 'Photos need to be a JPG, PNG, or WebP image.' }, 400);
   }
   if (!bytes || bytes.length === 0) return json({ ok: false, error: `That ${thing} looks empty.` }, 400);
-  if (bytes.length > MAX_BYTES) {
+  const maxBytes = isPdf ? MAX_PDF_BYTES : MAX_BYTES;
+  if (bytes.length > maxBytes) {
     return json({ ok: false, error: isVideo
       ? 'That video is too large. Videos uploaded here must be under 20 MB (about 15–30 seconds from a phone). For a longer one, post it on YouTube, Facebook or Instagram and paste the link instead.'
-      : 'That photo is too large. Please use one under 20 MB.' }, 400);
+      : isPdf
+        ? 'That PDF is too large. Please use one under 10 MB.'
+        : 'That photo is too large. Please use one under 20 MB.' }, 400);
   }
   if (!sniff(bytes, ext)) return json({ ok: false, error: `That file doesn’t look like a real ${thing}.` }, 400);
 
-  const base = slugify(String(originalName).replace(/\.[^.]+$/, '')) || thing;
+  const base = slugify(String(originalName).replace(/\.[^.]+$/, '')) || (isPdf ? 'document' : thing);
   const filename = `${base}-${randHex(4)}.${ext}`;
   const path = dir + filename;
 
@@ -99,6 +112,7 @@ function randHex(n) {
   return hex;
 }
 function sniff(b, ext) {
+  if (ext === 'pdf') return b.length >= 5 && b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46 && b[4] === 0x2d;
   if (b.length < 12) return false;
   if (ext === 'jpg') return b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
   if (ext === 'png') return b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47;

@@ -317,10 +317,10 @@
                 {
                   "month": "February",
                   "day": "18, 2027",
-                  "title": "TBD",
-                  "badge": "",
-                  "time": "",
-                  "description": "",
+                  "title": "Quipa Demo",
+                  "badge": "zoom",
+                  "time": "3:30pm Eastern ",
+                  "description": "Please join us for a 45 minute live demo into Quipa. Presented by Katherine Travis. Katherine will guide us through all that Quipa has to offer.\nZoom link to follow",
                   "location": "",
                   "register": false,
                   "id": "october-15th-somfy-zigbee-motorization-with-anthony-del"

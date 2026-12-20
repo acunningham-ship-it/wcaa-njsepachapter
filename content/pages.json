@@ -318,12 +318,16 @@
                   "month": "February",
                   "day": "18, 2027",
                   "title": "Quipa Demo",
-                  "badge": "zoom",
+                  "badge": "google meet",
                   "time": "3:30pm Eastern ",
-                  "description": "Please join us for a 45 minute live demo into Quipa. Presented by Katherine Travis. Katherine will guide us through all that Quipa has to offer.\nZoom link to follow",
+                  "description": "Join us for a live, interactive demo of QUIPA Workroom Software and discover how to save time, simplify quoting, and streamline your entire workflow!\n\nThe demo will be led by Katherine Travis, an experienced workroom professional who previously managed Pleat Street, the workroom that inspired the creation of QUIPA!\n\nCome discover how QUIPA can help your workroom run more efficiently, by creating quotes in minutes, revisions in seconds, and managing every detail of your project from inquiry to completion. With less paperwork and fewer headaches you’ll have more time to focus on what matters most. ",
                   "location": "",
-                  "register": false,
-                  "id": "october-15th-somfy-zigbee-motorization-with-anthony-del"
+                  "register": true,
+                  "id": "october-15th-somfy-zigbee-motorization-with-anthony-del",
+                  "meetingLink": "https://meet.google.com/fjc-ybpz-qma",
+                  "meetingPublic": true,
+                  "href": "if trouble getting into google meet:   Or dial: ‪(US) +1 505-916-2923‬ PIN: ‪605 939 831‬#",
+                  "online": true
                 },
                 {
                   "month": "March",
